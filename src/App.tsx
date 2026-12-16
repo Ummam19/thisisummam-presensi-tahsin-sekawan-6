@@ -31,8 +31,8 @@ export default function App() {
         </div>
         <div className="controls">
           <button className="format-btn" onClick={refresh} disabled={loading}>
-            <span className={loading ? 'spin' : undefined} aria-hidden="true">↻</span>{' '}
-            {loading ? 'Memuat…' : 'Refresh'}
+            <span className={loading ? 'spin' : undefined} aria-hidden="true">↻</span>
+            <span>{loading ? 'Memuat…' : 'Refresh'}</span>
           </button>
           <div className="theme-switch" role="group" aria-label="Tema">
             <button
