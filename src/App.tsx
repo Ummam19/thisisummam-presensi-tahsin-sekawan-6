@@ -54,12 +54,6 @@ export default function App() {
 
       {data && (
         <>
-          {data.warnings.length > 0 && (
-            <section className="panel notice">
-              <h2>Perlu diperiksa</h2>
-              <ul>{data.warnings.map((w, i) => <li key={i}>{w}</li>)}</ul>
-            </section>
-          )}
           <section className="panel">
             {data.titles.map((t, i) => <p className="doc-title" key={i}>{t}</p>)}
             <AttendanceTable data={data} />
