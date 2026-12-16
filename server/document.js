@@ -51,7 +51,16 @@ export async function handleDocument(docUrl = DEFAULT_DOC_URL, fetcher = fetch) 
       })
     } catch (e) {
       if (e?.name === 'TimeoutError') failure = [504, 'TIMEOUT']
+
+      
     }
   }
   return fail(...failure)
+  return new Response(bytes, {
+        headers: {
+          ...NO_STORE,
+          'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          'X-Doc-Url': docUrl || DEFAULT_DOC_URL,
+        },
+      })
 }
