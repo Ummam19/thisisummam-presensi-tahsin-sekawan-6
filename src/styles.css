@@ -41,10 +41,24 @@ button:focus-visible, .table-scroll:focus-visible { outline: 2px solid var(--act
 .brand-sub { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
 .controls { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 
+/* Pastikan menggunakan tanda bintang (*) agar box-sizing berlaku ke semua elemen */
+* { box-sizing: border-box; }
+
 .format-btn {
-  min-width: 118px; min-height: 44px; padding: 8px 20px; border-radius: 999px;
-  border: 1.5px solid var(--pill-border); background: var(--pill); color: var(--pill-text);
-  font-size: 15px; font-weight: 700; transition: border-color 180ms ease;
+  min-width: 118px;
+  height: 51px; /* Samakan dengan tinggi total .theme-switch (40px + 8px padding + 3px border) */
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pill-border);
+  background: var(--pill);
+  color: var(--pill-text);
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: border-color 180ms ease;
 }
 .format-btn:hover:not(:disabled) { border-color: var(--active-ring); }
 .format-btn:disabled { cursor: progress; }
