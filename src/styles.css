@@ -52,11 +52,39 @@ button:focus-visible, .table-scroll:focus-visible { outline: 2px solid var(--act
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .theme-switch {
-  display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: #07142c;
-  border: 1.5px solid #2a62d4; box-shadow: 0 0 0 1px rgba(90, 150, 255, 0.25), 0 0 16px rgba(40, 110, 255, 0.55);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #07142c;
+  border: 1.5px solid #2a62d4;
+  box-shadow:
+    0 0 0 1px rgba(90, 150, 255, 0.25),
+    0 0 16px rgba(40, 110, 255, 0.55);
 }
-.theme-btn { width: 40px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: #c5ccd8; font-size: 19px; display: grid; place-items: center; }
-.theme-btn.is-active { background: var(--theme-on); color: #fff; box-shadow: 0 0 12px var(--active-glow); }
+
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted); /* Warna ikon saat tidak aktif */
+  display: grid;
+  place-items: center;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.theme-btn.is-active {
+  background: var(--theme-on);
+  color: #ffffff; /* Warna ikon saat aktif */
+  box-shadow: 0 0 12px var(--active-glow);
+}
+
 :root.light .theme-switch { background: #fff; border-color: #b7cef2; box-shadow: 0 0 14px rgba(47, 116, 255, 0.22); }
 :root.light .theme-btn:not(.is-active) { color: #3d4d66; }
 
@@ -131,4 +159,4 @@ td.name-col { text-align: left; }
   table { font-size: 13px; }
   .name-col { min-width: 124px; max-width: 140px; }
 }
-@media (prefers-reduced-motion: reduce) { .spin { animation: none; } .format-btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } .format-btn, .theme-btn { transition: none; } }
