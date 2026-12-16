@@ -74,8 +74,29 @@ export default function App() {
         </>
       )}
 
+     export default function App() {
+  const { data, docUrl, updatedAt, error, loading, refresh } = useAttendance()
+  const [light, setLight] = useTheme()
+
+  // ... (bagian header dan section lainnya tetap sama) ...
+
       <footer className="hint">
-        Sumber data: Google Docs (hanya baca). Diperiksa otomatis tiap {REFRESH_MINUTES} menit; perubahan di dokumen bisa memerlukan waktu untuk muncul.
+        <p style={{ margin: '0 0 4px' }}>
+          Sumber data: Google Docs (hanya baca). Diperiksa otomatis tiap {REFRESH_MINUTES} menit; perubahan di dokumen bisa memerlukan waktu untuk muncul.
+        </p>
+        {docUrl && (
+          <p style={{ margin: 0 }}>
+            Sumber dokumen{' '}
+            <a
+              href={docUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="doc-link"
+            >
+              klik di sini
+            </a>
+          </p>
+        )}
       </footer>
     </main>
   )
