@@ -17,7 +17,7 @@ const fail = (status, code) =>
   })
 
 export async function handleDocument(docUrl = DEFAULT_DOC_URL, fetcher = fetch) {
-  const targetUrl = docUrl || DEFAULT_DOC_URL
+  const targetUrl = DEFAULT_DOC_URL
   const id = extractDocId(targetUrl)
   if (!id) return fail(400, 'INVALID_LINK')
 
