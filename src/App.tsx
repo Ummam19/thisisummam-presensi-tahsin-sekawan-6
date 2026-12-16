@@ -17,7 +17,7 @@ function useTheme() {
 }
 
 export default function App() {
-  const { data, updatedAt, error, loading, refresh } = useAttendance()
+  const { data, docUrl, updatedAt, error, loading, refresh } = useAttendance()
   const [light, setLight] = useTheme()
 
   return (
@@ -73,12 +73,6 @@ export default function App() {
           </section>
         </>
       )}
-
-     export default function App() {
-  const { data, docUrl, updatedAt, error, loading, refresh } = useAttendance()
-  const [light, setLight] = useTheme()
-
-  // ... (bagian header dan section lainnya tetap sama) ...
 
       <footer className="hint">
         <p style={{ margin: '0 0 4px' }}>
