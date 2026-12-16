@@ -17,7 +17,8 @@ const fail = (status, code) =>
   })
 
 export async function handleDocument(docUrl = DEFAULT_DOC_URL, fetcher = fetch) {
-  const id = extractDocId(docUrl || DEFAULT_DOC_URL)
+  const targetUrl = docUrl || DEFAULT_DOC_URL
+  const id = extractDocId(targetUrl)
   if (!id) return fail(400, 'INVALID_LINK')
 
   const t = Date.now()
@@ -47,20 +48,12 @@ export async function handleDocument(docUrl = DEFAULT_DOC_URL, fetcher = fetch) 
         headers: {
           ...NO_STORE,
           'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          'X-Doc-Url': targetUrl,
         },
       })
     } catch (e) {
       if (e?.name === 'TimeoutError') failure = [504, 'TIMEOUT']
-
-      
     }
   }
   return fail(...failure)
-  return new Response(bytes, {
-        headers: {
-          ...NO_STORE,
-          'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-          'X-Doc-Url': docUrl || DEFAULT_DOC_URL,
-        },
-      })
 }
