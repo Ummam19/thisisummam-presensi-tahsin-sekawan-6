@@ -103,6 +103,32 @@ td.name-col { text-align: left; }
   .brand-name { font-size: 28px; }
   .panel { padding: 12px; }
   table { font-size: 13px; }
+
+/* Tautan sumber dokumen */
+.doc-link {
+  color: var(--active-ring);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.doc-link:hover {
+  opacity: 0.85;
+}
+
+/* Warna angka rekapitulasi: Hadir (kotak ke-1) & Alpa (kotak ke-4) */
+.recap dl div:nth-child(1) dd {
+  color: #3b82f6; /* Biru */
+}
+:root.light .recap dl div:nth-child(1) dd {
+  color: #1d4ed8; /* Biru lebih kontras untuk mode terang */
+}
+
+.recap dl div:nth-child(4) dd {
+  color: #ef4444; /* Merah */
+}
+:root.light .recap dl div:nth-child(4) dd {
+  color: #dc2626; /* Merah lebih kontras untuk mode terang */
+}
   .name-col { min-width: 124px; max-width: 140px; }
 }
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; } .format-btn { transition: none; } }
