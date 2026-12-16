@@ -76,6 +76,17 @@ button:focus-visible, .table-scroll:focus-visible { outline: 2px solid var(--act
 
 .doc-title { margin: 0 0 4px; text-align: center; font-weight: 700; color: var(--caption); }
 
+/* Tautan sumber dokumen */
+.doc-link {
+  color: var(--active-ring);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.doc-link:hover {
+  opacity: 0.85;
+}
+
 .table-scroll { margin-top: 12px; max-width: 100%; overflow: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid var(--dash); }
 table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
 th, td { border-right: 1px solid var(--dash); border-bottom: 1px solid var(--dash); padding: 8px; min-width: 38px; height: 38px; text-align: center; vertical-align: middle; white-space: pre-line; background: var(--panel); }
@@ -97,24 +108,6 @@ td.name-col { text-align: left; }
 .recap dd { margin: 0; font-size: 24px; font-weight: 800; }
 .recap p { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
 
-@media (max-width: 860px) {
-  .app { padding: 18px 14px 28px; }
-  .topbar { flex-direction: column; align-items: stretch; gap: 16px; }
-  .brand-name { font-size: 28px; }
-  .panel { padding: 12px; }
-  table { font-size: 13px; }
-
-/* Tautan sumber dokumen */
-.doc-link {
-  color: var(--active-ring);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.doc-link:hover {
-  opacity: 0.85;
-}
-
 /* Warna angka rekapitulasi: Hadir (kotak ke-1) & Alpa (kotak ke-4) */
 .recap dl div:nth-child(1) dd {
   color: #3b82f6; /* Biru */
@@ -129,6 +122,13 @@ td.name-col { text-align: left; }
 :root.light .recap dl div:nth-child(4) dd {
   color: #dc2626; /* Merah lebih kontras untuk mode terang */
 }
+
+@media (max-width: 860px) {
+  .app { padding: 18px 14px 28px; }
+  .topbar { flex-direction: column; align-items: stretch; gap: 16px; }
+  .brand-name { font-size: 28px; }
+  .panel { padding: 12px; }
+  table { font-size: 13px; }
   .name-col { min-width: 124px; max-width: 140px; }
 }
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; } .format-btn { transition: none; } }
