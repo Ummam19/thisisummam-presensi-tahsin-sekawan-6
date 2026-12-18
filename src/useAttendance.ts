@@ -34,7 +34,7 @@ export function useAttendance() {
       let res: Response
       let bytes: ArrayBuffer
       try {
-        res = await fetch(`/api/document?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(30000) })
+        res = await fetch(`/tahsinsekawan6/api/document?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(30000) })
         bytes = await res.arrayBuffer()
       } catch {
         throw new Error('Server tidak dapat dihubungi. Periksa koneksi internet Anda.')
