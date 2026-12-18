@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/tahsinsekawan6/api/:path*", "destination": "/api/:path*" },
+    { "source": "/tahsinsekawan6/assets/:path*", "destination": "/assets/:path*" },
+    { "source": "/tahsinsekawan6/favicon.svg", "destination": "/favicon.svg" }
+  ]
+}
