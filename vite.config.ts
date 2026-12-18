@@ -18,4 +18,7 @@ function documentProxy(): Plugin {
   }
 }
 
-export default defineConfig({ plugins: [react(), documentProxy()] })
+export default defineConfig({
+  base: "/tahsinsekawan6/",
+  plugins: [react(), documentProxy()],
+})
